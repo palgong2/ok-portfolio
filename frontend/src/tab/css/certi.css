@@ -1,0 +1,433 @@
+:root {
+  --card-w: 220px;
+  --card-h: 310px;
+}
+
+.panel-certi {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 22px;
+  min-height: 0;
+}
+
+.panel-copy-wrap {
+  max-width: 760px;
+}
+
+.certi-carousel {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+}
+
+.certi-stage {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 54px 18px;
+  background: #dfdfdf;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow:
+    inset 1px 1px 0 0 #7f7f7f,
+    inset -1px -1px 0 0 #fff;
+}
+
+.certi-group-header {
+  display: grid;
+  gap: 8px;
+}
+
+.certi-group-header h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.certi-group-copy {
+  margin: 0;
+  max-width: 54ch;
+  color: #4f4f4f;
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.section-enter {
+  animation: sectionEnter 160ms steps(5, end);
+}
+
+@keyframes sectionEnter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.certi-arrow {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  background: #d4d0c8;
+  color: #111;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  box-shadow: inset 1px 1px 0 0 #f7f7f7;
+}
+
+.certi-arrow:hover {
+  background: #e6e2da;
+}
+
+.certi-arrow:active {
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px 0 0 #7f7f7f;
+}
+
+.certi-arrow span {
+  transform: translateY(-1px);
+}
+
+.certi-arrow-left {
+  left: 10px;
+}
+
+.certi-arrow-right {
+  right: 10px;
+}
+
+.certificate-grid {
+  display: flex;
+  align-items: center;
+  align-content: unset;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 12px;
+  justify-content: center;
+  align-self: center;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  min-height: 100%;
+}
+
+.certificate-grid--compact {
+  gap: 8px;
+}
+
+.certificate-card {
+  appearance: none;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  padding: 0;
+  background: #efefef;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 140 / 190;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: inset 1px 1px 0 0 #f8f8f8;
+  flex: 0 0 220px;
+}
+
+.certificate-card-planned {
+  display: block;
+  background:
+    linear-gradient(180deg, #efefef 0 42px, #d4d0c8 42px 100%);
+}
+
+.certificate-card-planned-body {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.certificate-card-planned-body h3,
+.certificate-card-planned-body p {
+  margin: 0;
+}
+
+.certificate-card-planned-body h3 {
+  font-size: 14px;
+  line-height: 1.2;
+  color: #111;
+}
+
+.certificate-card-planned-body p {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #4f4f4f;
+}
+
+.certificate-card-planned-badge {
+  width: fit-content;
+  padding: 3px 7px;
+  border: 1px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  background: #ffffe1;
+  color: #111;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.certificate-grid--compact .certificate-card {
+  flex-basis: 156px;
+  aspect-ratio: 140 / 180;
+}
+
+.certificate-grid--compact .certificate-card-meta {
+  padding: 6px 6px 8px;
+}
+
+.certificate-grid--compact .certificate-card-meta h3 {
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.certificate-grid--compact .certificate-card-meta p {
+  margin-top: 2px;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.certificate-card-image,
+.certificate-card-overlay,
+.certificate-card-meta {
+  position: absolute;
+  inset: 0;
+}
+
+.certificate-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.94) contrast(1.02);
+}
+
+.certificate-card-overlay {
+  background: linear-gradient(
+    105deg,
+    transparent,
+    transparent 40%,
+    rgba(255, 255, 255, 0.72) 48%,
+    transparent 56%
+  );
+  background-size: 150% 150%;
+  background-position: 100% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    background-position 0.1s linear,
+    opacity 0.2s ease-out;
+}
+
+.certificate-card-meta {
+  inset: auto 0 0 0;
+  padding: 10px 10px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(212, 208, 200, 0),
+    rgba(239, 239, 239, 0.96)
+  );
+  color: #111;
+}
+
+.certificate-card-meta h3,
+.certificate-card-meta p {
+  margin: 0;
+}
+
+.certificate-card-meta h3 {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.certificate-card-meta p {
+  margin-top: 3px;
+  color: #4f4f4f;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.certificate-card-section {
+  color: #000080 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px !important;
+  margin-bottom: 8px !important;
+}
+
+.certificate-card-focus {
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 6px;
+  padding: 2px 6px;
+  color: #c40000;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid #c40000;
+  background: #fff0f0;
+}
+
+.certi-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  perspective: 1100px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.certi-modal.is-open {
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.certi-modal-card {
+  position: fixed;
+  left: var(--start-left);
+  top: var(--start-top);
+  width: var(--start-width);
+  height: var(--start-height);
+  transform: rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  opacity: 0;
+  overflow: hidden;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow:
+    2px 2px 0 0 #000,
+    inset 1px 1px 0 0 #f7f7f7;
+  transition:
+    left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s ease-out,
+    opacity 0.24s ease;
+}
+
+.certi-modal.is-open .certi-modal-card {
+  left: var(--end-left);
+  top: var(--end-top);
+  width: var(--end-width);
+  height: var(--end-height);
+  opacity: 1;
+}
+
+.certi-modal-close {
+  appearance: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 28px;
+  height: 24px;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  background: #d4d0c8;
+  color: #111;
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.certi-modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.certificate-grid--compact .certificate-card-planned-body {
+  padding: 8px 6px;
+  gap: 3px;
+}
+
+.certificate-grid--compact .certificate-card-planned-body h3 {
+  font-size: 10px;
+  line-height: 1.08;
+}
+
+.certificate-grid--compact .certificate-card-planned-body p {
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.certificate-grid--compact .certificate-card-focus {
+  margin-bottom: 2px;
+  font-size: 9px;
+}
+
+.certificate-grid--compact .certificate-card-planned-badge {
+  padding: 2px 5px;
+  font-size: 8px;
+}
+
+.certificate-grid--compact .certificate-card-section {
+  margin-bottom: 4px !important;
+  font-size: 9px !important;
+}
+
+@media (max-width: 860px) {
+  .panel-certi {
+    text-align: left;
+  }
+
+  .panel-copy-wrap {
+    max-width: 100%;
+  }
+
+  .certi-carousel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .certi-stage {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .certificate-card {
+    flex-basis: 196px;
+  }
+
+  .certificate-grid--compact .certificate-card {
+    flex-basis: 146px;
+  }
+}
